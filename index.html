@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO és Facebook (Open Graph) META TAGEK -->
+<title>Nagymama Padlása — Nyíregyházi képregénybolt</title>
+<meta name="description" content="Nyíregyháza elsőszámú képregényboltja! Fedezd fel legújabb beszerzéseinket, ritkaságainkat, és értesülj friss híreinkről a Nagymama Padlásán.">
+<meta property="og:title" content="Nagymama Padlása — Képregénybolt Nyíregyháza">
+<meta property="og:description" content="Nyíregyháza elsőszámú képregényboltja! Fedezd fel legújabb beszerzéseinket, ritkaságainkat, és értesülj friss híreinkről.">
+<meta property="og:image" content="logo.jpg">
+<meta property="og:type" content="website">
+
+<!-- Favicon ikon beállítása -->
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE6D8;
+    --paper-dim:#E4D5B9;
+    --ink:#221A14;
+    --walnut:#4A3226;
+    --mustard:#D9A441;
+    --teal:#2B6664;
+    --brick:#B23A2E;
+
+    --shadow-sm: 0 1px 2px rgba(34,26,20,0.09), 0 3px 8px rgba(34,26,20,0.07);
+    --shadow-md: 0 4px 10px rgba(34,26,20,0.10), 0 14px 30px rgba(34,26,20,0.12);
+    --radius-s: 8px;
+    --radius-m: 12px;
+
+    --space-xs: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
+    --space-s:  clamp(0.9rem, 0.75rem + 0.6vw, 1.25rem);
+    --space-m:  clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+    --space-l:  clamp(2.2rem, 1.7rem + 2vw, 3.4rem);
+
+    --container: 1080px;
+    --edge: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Literata", Georgia, serif;
+    line-height:1.6;
+    font-size:clamp(0.98rem, 0.93rem + 0.2vw, 1.06rem);
+  }
+  h1,h2,h3, .display{
+    font-family:"Staatliches", sans-serif;
+    letter-spacing:0.025em;
+    font-weight:400;
+    line-height:1.08;
+    margin:0;
+  }
+  a{color:var(--teal);}
+  button{font-family:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 var(--edge);
+  }
+
+  /* ================= STICKY HEADER ================= */
+  header.site-header{
+    position:sticky; top:0; z-index:40;
+    background:var(--walnut);
+    color:var(--paper);
+    border-bottom:3px solid var(--ink);
+  }
+  
+  .header-inner{
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items:center;
+    gap:var(--space-s);
+    padding:0.7rem 0;
+  }
+  
+  .brand-link {
+    grid-column: 2;
+    display:flex;
+    align-items:center;
+    gap:var(--space-s);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .brand-link:hover {
+    transform: scale(1.02);
+  }
+
+  .header-logo {
+    flex-shrink: 0;
+    height: 64px; 
+    width: auto;
+    border-radius: var(--radius-s);
+    object-fit: cover;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(239, 230, 216, 0.15);
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  .brand-name{
+    font-family:"Literata", serif; font-weight:700; font-size:clamp(1.1rem, 1rem + 0.6vw, 1.3rem);
+    color:var(--paper);
+  }
+  .brand-tag{
+    font-size:0.76rem; font-style:italic; color:var(--paper-dim);
+  }
+  
+  nav.main-nav{
+    grid-column: 3;
+    display:flex; justify-content: flex-end; gap:var(--space-s); font-size:0.92rem;
+  }
+  nav.main-nav a{color:var(--paper); text-decoration:none; padding-bottom:2px; border-bottom:2px solid transparent;}
+  nav.main-nav a:hover, nav.main-nav a.active{border-color:var(--mustard);}
+  
+  #menu-toggle {
+    display: none;
+    background: none; border: none; color: var(--paper);
+    font-size: 1.8rem; cursor: pointer; padding: 0.2rem;
+  }
+
+  /* --- MOBIL NÉZET JAVÍTÁSA --- */
+  @media (max-width: 760px) {
+    .header-inner { 
+      grid-template-columns: 1fr auto; /* Csak 2 oszlop: Bal oldalt a logó, jobb oldalt a menü gomb */
+      justify-content: space-between;
+    }
+    .brand-link { 
+      grid-column: 1; 
+      justify-content: flex-start;
+    }
+    .header-logo { height: 48px; } /* Kicsit kisebb logó mobilon */
+    .brand-tag { display: none; } /* Alcím elrejtése, hogy elférjen a név */
+    
+    .header-inner > div.spacer { display: none; }
+    
+    #menu-toggle { 
+      display: block; 
+      grid-column: 2; 
+      margin-left: auto; 
+    }
+
+    nav.main-nav { 
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--walnut); flex-direction: column; gap: 0;
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+      border-bottom: 3px solid var(--ink);
+      justify-content: flex-start;
+    }
+    nav.main-nav.open { max-height: 250px; }
+    nav.main-nav a { padding: 1rem var(--edge); border-bottom: 1px solid rgba(239,230,216,0.1); }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative; background:var(--ink); color:var(--paper);
+    padding:var(--space-l) 0; display:none;
+  }
+  .hero-inner{position:relative; max-width:720px;}
+  .hero-badge{
+    display:inline-block; background:var(--mustard); color:var(--ink);
+    font-family:"Staatliches", sans-serif; font-size:0.8rem; padding:0.25rem 0.7rem; border-radius:4px; margin-bottom:var(--space-xs);
+  }
+  .hero h2{font-size:clamp(1.9rem, 1.4rem + 3vw, 3.2rem); color:var(--paper);}
+  .hero .meta{color:var(--paper-dim); margin-top:0.5rem; font-size:0.9rem;}
+  
+  .countdown{
+    margin-top: 1rem; font-family:"Staatliches", sans-serif; font-size: 2rem; color: var(--brick);
+    background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 8px; display: inline-block;
+  }
+
+  /* ================= MAIN LAYOUT ================= */
+  main{padding:var(--space-l) 0;}
+  section + section{margin-top:var(--space-l);}
+  .section-title{
+    font-size:clamp(1.35rem, 1.2rem + 0.8vw, 1.7rem);
+    display:inline-block; border-bottom:3px solid var(--brick); padding-bottom:0.15rem; margin-bottom:0;
+  }
+  .content-grid{
+    display:grid; grid-template-columns: 1.7fr 1fr; gap:var(--space-m); align-items:start;
+    transition: all 0.3s ease;
+  }
+
+  /* --- NÉZET MÓDOK --- */
+  body.news-only-mode .sidebar-column, 
+  body.news-only-mode #ujdonsagok,
+  body.news-only-mode .hero {
+    display: none !important;
+  }
+  body.news-only-mode .content-grid {
+    grid-template-columns: 1fr;
+  }
+  body.products-only-mode #hirek,
+  body.products-only-mode .hero {
+    display: none !important;
+  }
+
+  /* ---------- Hírek ---------- */
+  .post{
+    position:relative; padding:var(--space-s) 0 var(--space-s) var(--space-s);
+    border-left:4px solid var(--teal); border-bottom:1px solid rgba(74,50,38,0.16);
+  }
+  .post.zarvatartas{border-left-color:var(--brick);}
+  .post.hir{border-left-color:var(--mustard);}
+  .badge{
+    display:inline-block; font-family:"Staatliches", sans-serif; font-size:0.74rem;
+    padding:0.1rem 0.5rem; border-radius:4px; margin-bottom:0.4rem;
+  }
+  .badge.esemeny{background:rgba(43,102,100,0.14); color:var(--teal);}
+  .badge.zarvatartas{background:rgba(178,58,46,0.12); color:var(--brick);}
+  .badge.hir{background:rgba(217,164,65,0.22); color:#8a651f;}
+  .post h3{font-size:1.2rem; margin-bottom:0.25rem; font-family:"Literata", serif; font-weight:700;}
+  .post .meta{font-size:0.82rem; color:var(--walnut); margin-bottom:0.4rem;}
+
+  .btn-delete {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--brick); color: var(--paper); border: none; border-radius: 4px;
+    padding: 0.2rem 0.5rem; font-size: 0.75rem; cursor: pointer; font-weight: bold; z-index: 10;
+  }
+
+  .load-more-btn {
+    width: 100%; background: transparent; border: 2px dashed rgba(74,50,38,0.3);
+    color: var(--walnut); font-size: 0.95rem; font-weight: bold; padding: 0.75rem;
+    margin-top: 1rem; border-radius: var(--radius-s); cursor: pointer; transition: all 0.2s;
+  }
+  .load-more-btn:hover { background: rgba(74,50,38,0.05); }
+  
+  .empty-state-msg {
+    color: var(--walnut); font-style: italic; padding: 1rem 0; font-size: 1.05rem;
+  }
+
+  /* ---------- Sidebar cards ---------- */
+  .sidebar-box{
+    background:var(--paper-dim); border:1px solid rgba(74,50,38,0.18);
+    border-radius:var(--radius-m); padding:var(--space-s); margin-bottom:var(--space-s);
+  }
+  .sidebar-box h3{font-size:1.1rem; margin-bottom:0.6rem; font-family:"Literata",serif;}
+
+  /* Social links */
+  .social-link {
+    display: block; padding: 0.5rem 0.8rem; margin-bottom: 0.4rem;
+    background: var(--paper); border: 1px solid rgba(74,50,38,0.18);
+    border-radius: var(--radius-s); color: var(--ink); text-decoration: none;
+    font-weight: 700; transition: all 0.2s; font-size: 0.9rem;
+  }
+  .social-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--mustard); }
+  .social-link-wrapper { position: relative; display: flex; align-items: center; gap: 0.5rem;}
+  .social-link-wrapper .social-link { flex-grow: 1; margin-bottom: 0;}
+  .social-del-btn { background: var(--brick); color: white; border: none; border-radius: 4px; padding: 0.5rem; cursor: pointer; font-weight: bold; }
+
+  /* Location gomb */
+  .location-btn {
+    display: inline-block; padding: 0.5rem 0.8rem;
+    background: var(--teal); color: var(--paper); text-decoration: none;
+    font-weight: 700; border-radius: var(--radius-s); font-size: 0.9rem;
+    transition: all 0.2s; box-shadow: var(--shadow-sm); width: 100%; text-align: center;
+  }
+  .location-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: #235553;}
+
+  /* ---------- Products & Search UI ---------- */
+  .product-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(clamp(130px,30vw,170px), 1fr)); gap:var(--space-s);
+  }
+  .product-card{
+    background:var(--paper); border:1px solid rgba(34,26,20,0.14); position: relative;
+    border-radius:var(--radius-m); box-shadow:var(--shadow-sm); overflow:hidden;
+  }
+  .product-cover{
+    aspect-ratio:2/3; display:flex; align-items:center; justify-content:center;
+    color:var(--paper); font-family:"Staatliches", sans-serif; font-size:1.05rem;
+    text-align:center; padding:0.6rem; position:relative; overflow:hidden;
+  }
+  .product-cover.has-image { cursor: pointer; } 
+  .product-cover img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 0.3s;
+  }
+  .product-cover.has-image:hover img { transform: scale(1.05); } 
+  
+  .product-cover span { position: relative; z-index: 2; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+  .product-info{padding:0.65rem 0.75rem 0.85rem;}
+  .product-info .pname{font-weight:700; font-size:0.94rem; margin-bottom:0.1rem; line-height: 1.2;}
+  .product-info .pmeta{font-size:0.75rem; color:var(--walnut); margin-bottom:0.4rem;}
+  .product-info .pprice{color:var(--brick); font-weight:700;}
+
+  .search-btn {
+    background: var(--walnut); color: var(--paper); border: 2px solid var(--paper);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.2s, background 0.2s;
+  }
+  .search-btn:hover {
+    transform: scale(1.1); background: var(--ink);
+  }
+  .search-btn svg { width: 18px; height: 18px; }
+
+  /* ================= UI Elemek & Modal ================= */
+  footer{ background:var(--walnut); color:var(--paper-dim); padding:var(--space-l) 0 6rem; font-size:0.9rem;}
+  footer h4{font-family:"Staatliches",sans-serif; color:var(--paper); font-size:1.05rem; margin-bottom:0.5rem;}
+  
+  #admin-toggle { color: rgba(239, 230, 216, 0.3); text-decoration: none; font-size: 0.8rem; }
+  
+  .modal-overlay{ position:fixed; inset:0; background:rgba(34,26,20,0.7); display:none; align-items:center; justify-content:center; padding:1rem; z-index:100;}
+  .modal-overlay.open{display:flex;}
+  .modal{ background:var(--paper); border-radius:var(--radius-m); max-width:400px; width:100%; padding:var(--space-m); position:relative;}
+  
+  #lightbox-overlay { z-index: 110; }
+  .lightbox-wrapper {
+    position: relative; display: inline-block; max-width: 90vw; max-height: 90vh;
+  }
+  #lightbox-img {
+    max-width: 100%; max-height: 90vh; border-radius: var(--radius-m); box-shadow: var(--shadow-md); display: block;
+  }
+  
+  .modal-close {
+    position: absolute; top: -15px; right: -15px;
+    background: var(--walnut); color: var(--paper); border: 2px solid var(--paper);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; cursor: pointer; font-family: sans-serif; line-height: 1;
+    box-shadow: var(--shadow-sm); transition: transform 0.2s, background 0.2s; z-index: 101;
+  }
+  .modal-close:hover {
+    transform: scale(1.1); background: var(--ink);
+  }
+
+  .field{margin-bottom:0.85rem; display:flex; flex-direction:column; gap:0.3rem;}
+  .field input, .field select, .field textarea{ padding:0.55rem 0.65rem; border:1px solid rgba(34,26,20,0.35); border-radius:var(--radius-s); font-family:"Literata", serif; }
+  .field input[type="file"] { padding: 0.4rem; font-size: 0.85rem; background: var(--paper-dim); }
+  .btn-primary{ background:var(--brick); color:var(--paper); border:none; border-radius:var(--radius-s); padding:0.65rem 1.3rem; cursor:pointer; font-weight:700;}
+  
+  #admin-panel{display:none;}
+  #admin-panel.open{display:block;}
+  .admin-banner{ background:var(--teal); color:var(--paper); padding:0.7rem 0; text-align:center; font-size:0.9rem;}
+  
+  .admin-forms{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:var(--space-m);}
+  .toast{ position:fixed; top:1rem; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:0.65rem 1.2rem; border-radius:var(--radius-s); z-index:200; font-size:0.88rem; box-shadow:var(--shadow-md); display:none;}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="spacer"></div>
+    
+    <a href="#" id="home-link" class="brand-link">
+      <img class="header-logo" src="logo.jpg" alt="Nagymama Padlása Logó">
+      <div class="brand">
+        <span class="brand-name">Nagymama Padlása</span>
+        <span class="brand-tag">Képregénybolt, Nyíregyháza</span>
+      </div>
+    </a>
+    
+    <nav class="main-nav" id="main-nav">
+      <a href="#" id="nav-news">Hírek</a>
+      <a href="#" id="nav-products">Újdonságok</a>
+    </nav>
+    
+    <!-- Mobil Hamburger Menü gomb -->
+    <button id="menu-toggle" aria-label="Menü">☰</button>
+  </div>
+</header>
+
+<div class="admin-banner" id="admin-banner" style="display:none;">
+  Admin nézet aktív. <button id="admin-logout" style="margin-left:0.8rem; background:none; border:1px solid var(--paper); color:var(--paper); padding:0.15rem 0.6rem; border-radius:4px; cursor:pointer;">Kijelentkezés</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-inner" id="hero-inner-container">
+    <span class="hero-badge" id="hero-badge"></span>
+    <h2 id="hero-title"></h2>
+    <div class="meta" id="hero-date"></div>
+    <p class="excerpt" id="hero-body"></p>
+    <div id="hero-timer" class="countdown" style="display:none;"></div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ADMIN PANEL -->
+  <section id="admin-panel">
+    <h2 class="section-title" style="margin-bottom:var(--space-s);">Admin felület</h2>
+    <div class="admin-forms">
+      
+      <!-- 1. Hír űrlap -->
+      <form class="sidebar-box" id="post-form">
+        <h3>Új hír / esemény</h3>
+        <div class="field">
+          <label>Típus</label>
+          <select id="post-type">
+            <option value="esemeny">Esemény</option>
+            <option value="zarvatartas">Zárvatartás</option>
+            <option value="hir">Hír</option>
+          </select>
+        </div>
+        <div class="field"><label>Cím</label><input id="post-title" type="text" required></div>
+        <div class="field"><label>Szöveg</label><textarea id="post-body" required></textarea></div>
+        <div class="field" style="flex-direction: row; align-items: center;">
+          <input id="post-hero" type="checkbox" style="width:auto; margin-right: 8px;">
+          <label for="post-hero" style="font-weight:400;">Kiemelés a lap tetején</label>
+        </div>
+        <button type="submit" class="btn-primary">Közzététel</button>
+      </form>
+
+      <!-- 2. Termék űrlap -->
+      <form class="sidebar-box" id="product-form">
+        <h3>Új termék</h3>
+        <div class="field"><label>Termék neve</label><input id="prod-name" type="text" required></div>
+        <div class="field"><label>Ár (Ft)</label><input id="prod-price" type="number" required></div>
+        <div class="field">
+          <label>Termék fotója (opcionális)</label>
+          <input id="prod-image" type="file" accept="image/*">
+        </div>
+        <button type="submit" class="btn-primary">Hozzáadás</button>
+      </form>
+
+      <!-- 3. Social link űrlap -->
+      <form class="sidebar-box" id="social-form">
+        <h3>Közösségi link</h3>
+        <div class="field"><label>Platform (pl. Facebook)</label><input id="soc-name" type="text" required></div>
+        <div class="field"><label>Link (URL)</label><input id="soc-url" type="url" placeholder="https://" required></div>
+        <button type="submit" class="btn-primary">Link rögzítése</button>
+      </form>
+      
+    </div>
+  </section>
+
+  <!-- NEWS + SIDEBAR -->
+  <div class="content-grid" id="hirek">
+    <div>
+      <div style="margin-bottom:var(--space-s);">
+        <h2 class="section-title" id="news-title">Mi újság a padláson</h2>
+      </div>
+      <div id="posts-list"></div>
+      <button id="load-more" class="load-more-btn">▼ Mutass többet</button>
+    </div>
+
+    <div class="sidebar-column">
+      <div class="sidebar-box" id="social-box">
+        <h3>Közösségi média</h3>
+        <div id="social-links-list" style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.8rem;"></div>
+      </div>
+
+      <div class="sidebar-box" id="nyitvatartas">
+        <h3>Nyitvatartás</h3>
+        <p style="font-size:0.9rem; margin-bottom: 0.8rem;">H-P: 10:00–18:00<br>Szo: 10:00–13:00<br>V: Zárva</p>
+        <hr style="border: 0; border-top: 1px solid rgba(74,50,38,0.18); margin: 0.8rem 0;">
+        <h3 style="font-size: 1rem;">Helyszín</h3>
+        <a href="https://www.google.com/maps/search/?api=1&query=Nagymama+Padlása,+Nyíregyháza,+Szent+István+u.+8,+4400" target="_blank" class="location-btn">📍 Szent István utca 8.</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="ujdonsagok">
+    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: var(--space-s);">
+      <h2 class="section-title" id="products-title" style="margin-bottom: 0;">Új beszerzések</h2>
+      <button id="open-search-btn" class="search-btn" aria-label="Keresés">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="product-grid" id="products-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Nagymama Padlása</h4>
+      <p>Szent István utca 8.<br>4400 Nyíregyháza</p>
+    </div>
+    
+    <div>
+      <h4>Kapcsolat</h4>
+      <p>
+        <a href="https://mail.google.com/mail/?view=cm&fs=0&to=pila78@freemail.hu" target="_blank" style="color:var(--mustard); text-decoration:none; font-weight:bold;">pila78@freemail.hu</a><br>
+        Kérdésed van? Keress minket bátran Facebook Messengeren is!
+      </p>
+    </div>
+
+    <div>
+      <h4>Jogi információk</h4>
+      <p>
+        <a href="#" id="cookie-info-link" style="color:var(--mustard); text-decoration:none;">Süti-tájékoztató</a>
+      </p>
+      <p style="font-size: 0.8rem; margin-top: 1rem; color: var(--paper-dim);">
+        &copy; 2026 Nagymama Padlása. Minden jog fenntartva.
+      </p>
+      <p style="margin-top:1.5rem;"><a href="#" id="admin-toggle">Adminisztráció</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- SEARCH MODAL (Z-INDEX 100) -->
+<div class="modal-overlay" id="search-overlay">
+  <div class="modal" style="max-width: 900px; width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+    <button class="modal-close" id="search-close" aria-label="Bezárás">&times;</button>
+    <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom: 1rem;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--walnut);">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="search-input" placeholder="Keresés a termékek között..." style="flex-grow:1; padding: 0.8rem; font-size: 1.1rem; border: 1px solid var(--walnut); border-radius: var(--radius-s);">
+    </div>
+    <div id="search-results" class="product-grid" style="overflow-y: auto; padding-right: 0.5rem; flex-grow:1;">
+      <!-- Keresési eredmények ide töltődnek -->
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL (Z-INDEX 100) -->
+<div class="modal-overlay" id="login-overlay">
+  <div class="modal">
+    <button class="modal-close" id="login-close" aria-label="Bezárás">&times;</button>
+    <h2>Admin belépés</h2>
+    <form id="login-form">
+      <div class="field">
+        <label>E-mail cím</label>
+        <input id="login-email" type="email" required>
+      </div>
+      <div class="field">
+        <label>Jelszó</label>
+        <input id="login-pw" type="password" required>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Belépés</button>
+    </form>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL (Z-INDEX 110) -->
+<div class="modal-overlay" id="lightbox-overlay">
+  <div class="lightbox-wrapper">
+    <button class="modal-close" id="lightbox-close" aria-label="Bezárás">&times;</button>
+    <img id="lightbox-img" src="" alt="Termék nagyítva">
+  </div>
+</div>
+
+<script>
+(function(){
+  // --- STATE ---
+  let isAdmin = false;
+  let heroPost = null; 
+  let visiblePosts = 3; 
+
+  let posts = [
+    { type:"esemeny", title:"Régiségvásár Debrecen", body:"Üdv! Kint vagyunk a debreceni régiségvásáron. Gyertek, nézzetek szét a standunknál!", date:"2026. szept. 13." },
+    { type:"zarvatartas", title:"Zárva tartunk leltározás miatt", body:"November 1-jén egész nap zárva leszünk leltár miatt.", date:"2026. szept. 10." },
+    { type:"hir", title:"Új közösségi olvasósarok nyílt", body:"Kialakítottunk egy kényelmes olvasósarkot.", date:"2026. szept. 3." },
+    { type:"hir", title:"Képregény akció a hétvégén", body:"Minden Marvel képregény 20% kedvezménnyel vihető!", date:"2026. aug. 28." }
+  ];
+
+  let products = [
+    {name:"Holdfény Krónikák #3", price:2490, image: null, color:"#2B6664", date: "2026. szept. 14."},
+    {name:"Acélszív Történetek", price:3200, image: null, color:"#B23A2E", date: "2026. szept. 14."},
+    {name:"Rozsdaváros Legendái", price:1990, image: null, color:"#4A3226", date: "2026. szept. 10."}
+  ];
+
+  let socials = [
+    {name: "Facebook oldalunk", url: "https://www.facebook.com/profile.php?id=100063477161967"},
+    {name: "Kövess TikTok-on", url: "https://www.tiktok.com/@mnikasistvnmolnr"}
+  ];
+
+  const typeLabels = {esemeny:"Esemény", zarvatartas:"Zárvatartás", hir:"Hír"};
+
+  // --- MOBIL MENÜ LOGIKA ---
+  const nav = document.getElementById("main-nav");
+  const menuToggle = document.getElementById("menu-toggle");
+  
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+
+  nav.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+    });
+  });
+
+  // --- RENDER FÜGGVÉNYEK ---
+
+  function renderHero(){
+    const heroEl = document.getElementById("hero");
+    const container = document.getElementById("hero-inner-container");
+    const oldBtn = document.getElementById("hero-del-btn");
+    if(oldBtn) oldBtn.remove();
+
+    if(!heroPost) {
+      heroEl.style.display = "none";
+      clearInterval(window.timerInterval);
+      return;
+    }
+    
+    heroEl.style.display = "block";
+    document.getElementById("hero-badge").textContent = typeLabels[heroPost.type];
+    document.getElementById("hero-title").textContent = heroPost.title;
+    document.getElementById("hero-date").textContent = heroPost.date;
+    document.getElementById("hero-body").textContent = heroPost.body;
+
+    if(heroPost.type === "zarvatartas") {
+      document.getElementById("hero-timer").style.display = "inline-block";
+      startFakeCountdown(document.getElementById("hero-timer"));
+    } else {
+      document.getElementById("hero-timer").style.display = "none";
+      clearInterval(window.timerInterval);
+    }
+
+    if(isAdmin) {
+      const btn = document.createElement("button");
+      btn.id = "hero-del-btn";
+      btn.className = "btn-delete";
+      btn.textContent = "Kiemelt hír törlése";
+      btn.onclick = () => {
+        if(confirm("Törlöd ezt a kiemelt hírt?")) {
+          heroPost = null;
+          renderHero();
+          showToast("Kiemelt hír eltávolítva.");
+        }
+      };
+      container.appendChild(btn);
+    }
+  }
+
+  function renderPosts(){
+    const list = document.getElementById("posts-list");
+    const loadMoreBtn = document.getElementById("load-more");
+    list.innerHTML = "";
+    
+    if (posts.length === 0) {
+      list.innerHTML = `<p class="empty-state-msg">Jelenleg nincsenek friss híreink, de hamarosan jelentkezünk!</p>`;
+      loadMoreBtn.style.display = "none";
+      return;
+    }
+
+    const toShow = posts.slice(0, visiblePosts);
+    toShow.forEach((p, index) => {
+      const el = document.createElement("article");
+      el.className = "post " + p.type;
+      
+      let html = `<span class="badge ${p.type}">${typeLabels[p.type]}</span>
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <div class="meta">${p.date}</div>
+                  <p>${escapeHtml(p.body)}</p>`;
+      
+      if(isAdmin) {
+        html += `<button class="btn-delete" onclick="window.deletePost(${index})">Törlés</button>`;
+      }
+      
+      el.innerHTML = html;
+      list.appendChild(el);
+    });
+
+    if(posts.length <= 3) {
+      loadMoreBtn.style.display = "none";
+    } else if(visiblePosts >= posts.length) {
+      loadMoreBtn.style.display = "block";
+      loadMoreBtn.innerHTML = "▲ Mutass kevesebbet";
+    } else {
+      loadMoreBtn.style.display = "block";
+      loadMoreBtn.innerHTML = `▼ Mutass többet (Még ${posts.length - visiblePosts} hír)`;
+    }
+  }
+
+  function renderProducts(){
+    const grid = document.getElementById("products-list");
+    grid.innerHTML = "";
+    
+    if (products.length === 0) {
+      grid.innerHTML = `<p class="empty-state-msg" style="grid-column: 1 / -1;">Jelenleg nincs feltöltve új termék. Nézz vissza később!</p>`;
+      return;
+    }
+
+    products.forEach((p, index) => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      
+      let coverHtml = `<div class="product-cover ${p.image ? 'has-image' : ''}" style="background:${p.color};" ${p.image ? `onclick="window.openLightbox('${p.image}')"` : ''}>`;
+      if(p.image) {
+        coverHtml += `<img src="${p.image}" alt="Termék fotó"><span></span>`; 
+      } else {
+        coverHtml += `<span>${escapeHtml(p.name)}</span>`;
+      }
+      coverHtml += `</div>`;
+
+      let infoHtml = `
+        <div class="product-info">
+          <div class="pname">${escapeHtml(p.name)}</div>
+          <div class="pmeta">${p.date}</div>
+          <div class="pprice">${p.price.toLocaleString("hu-HU")} Ft</div>
+        </div>
+      `;
+
+      if(isAdmin) {
+        infoHtml += `<button class="btn-delete" onclick="window.deleteProduct(${index})">Törlés</button>`;
+      }
+      
+      card.innerHTML = coverHtml + infoHtml;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderSocials() {
+    const list = document.getElementById("social-links-list");
+    list.innerHTML = "";
+    
+    if (socials.length === 0) {
+      list.innerHTML = `<p style="font-size: 0.85rem; color: var(--walnut); margin:0;">Még nincsenek linkek.</p>`;
+      return;
+    }
+
+    socials.forEach((s, index) => {
+      const wrap = document.createElement("div");
+      wrap.className = "social-link-wrapper";
+      
+      const a = document.createElement("a");
+      a.className = "social-link";
+      a.href = s.url;
+      a.target = "_blank";
+      a.textContent = s.name;
+      wrap.appendChild(a);
+
+      if(isAdmin) {
+        const delBtn = document.createElement("button");
+        delBtn.className = "social-del-btn";
+        delBtn.textContent = "×";
+        delBtn.onclick = () => {
+          if(confirm("Törlöd ezt a linket?")) {
+            socials.splice(index, 1);
+            renderSocials();
+          }
+        };
+        wrap.appendChild(delBtn);
+      }
+      list.appendChild(wrap);
+    });
+  }
+
+  // --- Kereső Modal Logika ---
+  const searchOverlay = document.getElementById("search-overlay");
+  const searchInput = document.getElementById("search-input");
+  const searchResults = document.getElementById("search-results");
+
+  document.getElementById("open-search-btn").addEventListener("click", () => {
+    searchOverlay.classList.add("open");
+    searchInput.value = "";
+    renderSearchResults("");
+    setTimeout(() => searchInput.focus(), 100);
+  });
+
+  document.getElementById("search-close").addEventListener("click", () => {
+    searchOverlay.classList.remove("open");
+  });
+
+  searchOverlay.addEventListener("click", (e) => {
+    if(e.target === searchOverlay) searchOverlay.classList.remove("open");
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    renderSearchResults(e.target.value);
+  });
+
+  function renderSearchResults(query) {
+    searchResults.innerHTML = "";
+    const lowerQuery = query.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(lowerQuery));
+    
+    if (filtered.length === 0) {
+      searchResults.innerHTML = `<p class="empty-state-msg" style="grid-column: 1 / -1;">Nincs találat erre: "${escapeHtml(query)}"</p>`;
+      return;
+    }
+
+    filtered.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+      let coverHtml = `<div class="product-cover ${p.image ? 'has-image' : ''}" style="background:${p.color};" ${p.image ? `onclick="window.openLightbox('${p.image}')"` : ''}>`;
+      if(p.image) {
+        coverHtml += `<img src="${p.image}" alt="Termék fotó"><span></span>`; 
+      } else {
+        coverHtml += `<span>${escapeHtml(p.name)}</span>`;
+      }
+      coverHtml += `</div>`;
+      let infoHtml = `
+        <div class="product-info">
+          <div class="pname">${escapeHtml(p.name)}</div>
+          <div class="pmeta">${p.date}</div>
+          <div class="pprice">${p.price.toLocaleString("hu-HU")} Ft</div>
+        </div>
+      `;
+      card.innerHTML = coverHtml + infoHtml;
+      searchResults.appendChild(card);
+    });
+  }
+
+  // --- INTERAKCIÓK ---
+
+  document.getElementById("home-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.body.classList.remove("news-only-mode", "products-only-mode");
+    document.getElementById("nav-news").textContent = "Hírek";
+    document.getElementById("nav-news").classList.remove("active");
+    document.getElementById("nav-products").textContent = "Újdonságok";
+    document.getElementById("nav-products").classList.remove("active");
+    document.getElementById("news-title").textContent = "Mi újság a padláson";
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  document.getElementById("nav-news").addEventListener("click", (e) => {
+    e.preventDefault();
+    if(document.body.classList.contains("products-only-mode")) {
+      document.body.classList.remove("products-only-mode");
+      document.getElementById("nav-products").textContent = "Újdonságok";
+      document.getElementById("nav-products").classList.remove("active");
+    }
+    const isNewsOnly = document.body.classList.toggle("news-only-mode");
+    if(isNewsOnly) {
+      e.target.textContent = "⬅ Vissza a Főoldalra";
+      e.target.classList.add("active");
+      document.getElementById("news-title").textContent = "Minden eddigi hír";
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    } else {
+      e.target.textContent = "Hírek";
+      e.target.classList.remove("active");
+      document.getElementById("news-title").textContent = "Mi újság a padláson";
+    }
+  });
+
+  document.getElementById("nav-products").addEventListener("click", (e) => {
+    e.preventDefault();
+    if(document.body.classList.contains("news-only-mode")) {
+      document.body.classList.remove("news-only-mode");
+      document.getElementById("nav-news").textContent = "Hírek";
+      document.getElementById("nav-news").classList.remove("active");
+      document.getElementById("news-title").textContent = "Mi újság a padláson";
+    }
+    const isProductsOnly = document.body.classList.toggle("products-only-mode");
+    if(isProductsOnly) {
+      e.target.textContent = "⬅ Vissza a Főoldalra";
+      e.target.classList.add("active");
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    } else {
+      e.target.textContent = "Újdonságok";
+      e.target.classList.remove("active");
+    }
+  });
+
+  document.getElementById("load-more").addEventListener("click", () => {
+    if(visiblePosts >= posts.length) visiblePosts = 3;
+    else visiblePosts += 3;
+    renderPosts();
+  });
+
+  document.getElementById("cookie-info-link").addEventListener("click", (e) => {
+    e.preventDefault(); showToast("Ide kerül majd a részletes Süti-tájékoztató.");
+  });
+
+  window.deletePost = function(index) {
+    if(confirm("Biztosan törlöd ezt a hírt?")) { posts.splice(index, 1); renderPosts(); showToast("Hír törölve."); }
+  };
+  window.deleteProduct = function(index) {
+    if(confirm("Biztosan törlöd ezt a terméket?")) { products.splice(index, 1); renderProducts(); showToast("Termék törölve."); }
+  };
+
+  // Lightbox logika
+  window.openLightbox = function(url) {
+    document.getElementById('lightbox-img').src = url;
+    document.getElementById('lightbox-overlay').classList.add('open');
+  };
+  
+  document.getElementById("lightbox-close").addEventListener("click", () => {
+    document.getElementById('lightbox-overlay').classList.remove('open');
+  });
+  
+  document.getElementById('lightbox-overlay').addEventListener("click", (e) => {
+    if(e.target === document.getElementById('lightbox-overlay')) {
+      document.getElementById('lightbox-overlay').classList.remove('open');
+    }
+  });
+
+  // Bejelentkezés 
+  const overlay = document.getElementById("login-overlay");
+  const adminPanel = document.getElementById("admin-panel");
+  const adminBanner = document.getElementById("admin-banner");
+
+  document.getElementById("admin-toggle").addEventListener("click", (e) => {
+    e.preventDefault(); overlay.classList.add("open");
+  });
+  document.getElementById("login-close").addEventListener("click", () => overlay.classList.remove("open"));
+  
+  document.getElementById("login-overlay").addEventListener("click", (e) => {
+    if(e.target === document.getElementById("login-overlay")) { overlay.classList.remove("open"); }
+  });
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("login-email").value;
+    const pw = document.getElementById("login-pw").value;
+
+    if (email === "halaszhenrik1@gmail.com" && pw === "teszt123") {
+      isAdmin = true;
+      overlay.classList.remove("open");
+      adminPanel.classList.add("open");
+      adminBanner.style.display = "block";
+      renderAll(); 
+      showToast("Sikeres bejelentkezés.");
+      e.target.reset(); 
+    } else {
+      showToast("Hibás e-mail cím vagy jelszó!");
+    }
+  });
+
+  document.getElementById("admin-logout").addEventListener("click", () => {
+    isAdmin = false;
+    adminPanel.classList.remove("open");
+    adminBanner.style.display = "none";
+    renderAll();
+    showToast("Sikeres kijelentkezés.");
+  });
+
+  // Admin formok
+  document.getElementById("post-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const type = document.getElementById("post-type").value;
+    const title = document.getElementById("post-title").value.trim();
+    const body = document.getElementById("post-body").value.trim();
+    const makeHero = document.getElementById("post-hero").checked;
+    const date = new Date().toLocaleDateString("hu-HU", {year:"numeric", month:"long", day:"numeric"});
+    
+    if(makeHero){
+      if(heroPost) posts.unshift(heroPost); 
+      heroPost = {type, title, body, date};
+      renderHero();
+    } else {
+      posts.unshift({type, title, body, date});
+    }
+    renderPosts(); e.target.reset(); showToast("Sikeresen közzétéve!");
+  });
+
+  const palette = ["#2B6664", "#B23A2E", "#4A3226", "#D9A441"];
+  document.getElementById("product-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("prod-name").value.trim();
+    const price = parseInt(document.getElementById("prod-price").value, 10);
+    const fileInput = document.getElementById("prod-image");
+    
+    const date = new Date().toLocaleDateString("hu-HU", {year:"numeric", month:"long", day:"numeric"});
+    
+    let imgUrl = null;
+    if(fileInput.files && fileInput.files[0]) {
+      imgUrl = URL.createObjectURL(fileInput.files[0]);
+    }
+
+    products.unshift({ name, price, image: imgUrl, date: date, color: palette[Math.floor(Math.random() * palette.length)] });
+    renderProducts(); e.target.reset(); showToast("Termék hozzáadva!");
+  });
+
+  document.getElementById("social-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("soc-name").value.trim();
+    const url = document.getElementById("soc-url").value.trim();
+    socials.push({name, url});
+    renderSocials();
+    e.target.reset();
+    showToast("Link hozzáadva!");
+  });
+
+  // Segédfüggvények
+  function escapeHtml(str){
+    const d = document.createElement("div"); d.textContent = str; return d.innerHTML;
+  }
+  function showToast(msg){
+    const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block";
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => { t.style.display = "none"; }, 2500);
+  }
+  function startFakeCountdown(el) {
+    clearInterval(window.timerInterval);
+    let seconds = 4 * 3600 + 12 * 60 + 35;
+    window.timerInterval = setInterval(() => {
+      seconds--;
+      const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+      const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+      const s = (seconds % 60).toString().padStart(2, '0');
+      el.innerHTML = `Zárva még: ${h}:${m}:${s}`;
+    }, 1000);
+  }
+
+  function renderAll() {
+    renderHero(); renderPosts(); renderProducts(); renderSocials();
+  }
+
+  // Indítás
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
